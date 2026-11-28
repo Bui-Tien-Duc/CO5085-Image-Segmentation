@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "purpose": "synthetic_implementation_check_only",
+  "fashion_mnist_loaded": false,
+  "dataset_training_performed": false,
+  "test_evaluated": false,
+  "torch": "2.11.0+cu128",
+  "python": "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "equivalence": [
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "atol": 1e-10,
+      "rtol": 1e-08,
+      "cases": [
+        {
+          "tokens": 16,
+          "errors_max_abs": {
+            "output": 0.0,
+            "attention_weights": 0.0,
+            "input_gradient": 2.7755575615628914e-16,
+            "q_proj_weight_gradient": 5.551115123125783e-16,
+            "q_proj_bias_gradient": 3.3306690738754696e-16,
+            "k_proj_weight_gradient": 4.440892098500626e-16,
+            "k_proj_bias_gradient": 1.1275702593849246e-16,
+            "v_proj_weight_gradient": 1.3322676295501878e-15,
+            "v_proj_bias_gradient": 1.7763568394002505e-15,
+            "out_weight_gradient": 1.7763568394002505e-15,
+            "out_bias_gradient": 3.552713678800501e-15
+          }
+        },
+        {
+          "tokens": 28,
+          "errors_max_abs": {
+            "output": 0.0,
+            "attention_weights": 0.0,
+            "input_gradient": 1.6653345369377348e-16,
+            "q_proj_weight_gradient": 8.881784197001252e-16,
+            "q_proj_bias_gradient": 2.220446049250313e-16,
+            "k_proj_weight_gradient": 6.661338147750939e-16,
+            "k_proj_bias_gradient": 1.1102230246251565e-16,
+            "v_proj_weight_gradient": 2.220446049250313e-15,
+            "v_proj_bias_gradient": 1.7763568394002505e-15,
+            "out_weight_gradient": 1.9984014443252818e-15,
+            "out_bias_gradient": 5.329070518200751e-15
+          }
+        }
+      ]
+    },
+    {
+      "device": "cuda",
+      "dtype": "torch.float32",
+      "atol": 2e-05,
+      "rtol": 0.0002,
+      "cases": [
+        {
+          "tokens": 16,
+          "errors_max_abs": {
+            "output": 5.960464477539063e-08,
+            "attention_weights": 2.9802322387695312e-08,
+            "input_gradient": 1.1920928955078125e-07,
+            "q_proj_weight_gradient": 2.980232238769531e-07,
+            "q_proj_bias_gradient": 1.1920928955078125e-07,
+            "k_proj_weight_gradient": 3.5762786865234375e-07,
+            "k_proj_bias_gradient": 1.1175870895385742e-07,
+            "v_proj_weight_gradient": 7.152557373046875e-07,
+            "v_proj_bias_gradient": 7.152557373046875e-07,
+            "out_weight_gradient": 9.5367431640625e-07,
+            "out_bias_gradient": 1.430511474609375e-06
+          }
+        },
+        {
+          "tokens": 28,
+          "errors_max_abs": {
+            "output": 0.0,
+            "attention_weights": 0.0,
+            "input_gradient": 8.940696716308594e-08,
+            "q_proj_weight_gradient": 2.384185791015625e-07,
+            "q_proj_bias_gradient": 8.940696716308594e-08,
+            "k_proj_weight_gradient": 1.7881393432617188e-07,
+            "k_proj_bias_gradient": 6.705522537231445e-08,
+            "v_proj_weight_gradient": 7.152557373046875e-07,
+            "v_proj_bias_gradient": 9.5367431640625e-07,
+            "out_weight_gradient": 7.152557373046875e-07,
+            "out_bias_gradient": 2.384185791015625e-06
+          }
+        }
+      ]
+    }
+  ],
+  "classifier_equivalence_max_abs": 0.0,
+  "models": [
+    {
+      "variant": "custom_patch7",
+      "parameters": 71946,
+      "tokens": 16,
+      "synthetic_loss": 2.3533520698547363,
+      "checkpoint_reload_max_abs": 0.0
+    },
+    {
+      "variant": "pytorch_patch7",
+      "parameters": 71946,
+      "tokens": 16,
+      "synthetic_loss": 2.3533520698547363,
+      "checkpoint_reload_max_abs": 0.0
+    },
+    {
+      "variant": "custom_rows",
+      "parameters": 71370,
+      "tokens": 28,
+      "synthetic_loss": 2.3509774208068848,
+      "checkpoint_reload_max_abs": 0.0
+    }
+  ],
+  "source_sha256": {
+    "models.py": "cfca9fa55d930f0b88d1f19701789dcbce1fbb55566bbd8dad81bc612ebb787f",
+    "check_msa.py": "c5c8c49d4ba33dfcb7b6147921d11798a77f15433a7c0fcb0c3fae305cd1096c"
+  }
+}

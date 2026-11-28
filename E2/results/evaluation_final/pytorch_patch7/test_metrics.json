@@ -1,0 +1,21 @@
+{
+  "variant": "pytorch_patch7",
+  "best_epoch": 8,
+  "val_accuracy": 0.8806666666666667,
+  "test_accuracy": 0.869,
+  "test_macro_f1": 0.8679354868977063,
+  "test_loss": 0.35582034304141996,
+  "test_samples": 10000,
+  "parameters": 71946,
+  "train_seconds": 91.61339119990589,
+  "checkpoint_sha256": "59fe2c260f85fb7a51afb0fd2ff0844e0a8da0384a6869cc44d157863ac7029b",
+  "split_sha256": "fb9fbd556d6e05d04035db8851b5ebf1c0441424cf953e624dac0a13a706514a",
+  "normalization": {
+    "mean": 0.2858857184540482,
+    "std": 0.3529602921170978,
+    "computed_from": "54000 training images only; pixel / 255"
+  },
+  "training_performed": false,
+  "device": "cuda",
+  "torch": "2.11.0+cu128"
+}

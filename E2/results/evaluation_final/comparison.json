@@ -1,0 +1,32 @@
+[
+  {
+    "variant": "custom_patch7",
+    "best_epoch": 9,
+    "val_accuracy": 0.8811666666666667,
+    "test_accuracy": 0.8685,
+    "test_macro_f1": 0.8686566506954347,
+    "test_loss": 0.36388337271213533,
+    "parameters": 71946,
+    "train_seconds": 97.43636559997685
+  },
+  {
+    "variant": "pytorch_patch7",
+    "best_epoch": 8,
+    "val_accuracy": 0.8806666666666667,
+    "test_accuracy": 0.869,
+    "test_macro_f1": 0.8679354868977063,
+    "test_loss": 0.35582034304141996,
+    "parameters": 71946,
+    "train_seconds": 91.61339119990589
+  },
+  {
+    "variant": "custom_rows",
+    "best_epoch": 8,
+    "val_accuracy": 0.885,
+    "test_accuracy": 0.8815,
+    "test_macro_f1": 0.879318986000361,
+    "test_loss": 0.31904136776924136,
+    "parameters": 71370,
+    "train_seconds": 92.39819700003136
+  }
+]

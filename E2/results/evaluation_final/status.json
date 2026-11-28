@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "training_performed": false,
+  "test_samples_per_variant": 10000,
+  "variants": [
+    "custom_patch7",
+    "pytorch_patch7",
+    "custom_rows"
+  ],
+  "evaluation_script_sha256": "5c6c83e7484b29e397432829af57e448f6dea2d02c62c27a516ae91be221a8ee"
+}

@@ -1,0 +1,21 @@
+{
+  "variant": "custom_patch7",
+  "best_epoch": 9,
+  "val_accuracy": 0.8811666666666667,
+  "test_accuracy": 0.8685,
+  "test_macro_f1": 0.8686566506954347,
+  "test_loss": 0.36388337271213533,
+  "test_samples": 10000,
+  "parameters": 71946,
+  "train_seconds": 97.43636559997685,
+  "checkpoint_sha256": "1ca3cacfaf925b697e26e22683eb0f1b3baf006cb00b496568ab86c5fcc68434",
+  "split_sha256": "fb9fbd556d6e05d04035db8851b5ebf1c0441424cf953e624dac0a13a706514a",
+  "normalization": {
+    "mean": 0.2858857184540482,
+    "std": 0.3529602921170978,
+    "computed_from": "54000 training images only; pixel / 255"
+  },
+  "training_performed": false,
+  "device": "cuda",
+  "torch": "2.11.0+cu128"
+}
