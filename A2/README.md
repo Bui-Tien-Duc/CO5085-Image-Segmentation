@@ -60,7 +60,7 @@ class_palette.csv cần có các cột name, r, g, b.
 
 ### Đánh giá checkpoint
 
-Checkpoint được cung cấp tại results/best_unet.pt.
+Tải [checkpoint U-Net](https://github.com/Bui-Tien-Duc/CO5085-Image-Segmentation/releases/download/a2-camvid-checkpoints-v1/unet_camvid_best.pt), đổi tên thành `best_unet.pt` và đặt tại `A2/results/best_unet.pt` khi tái lập đánh giá.
 Chạy tại thư mục A2:
 
 ```powershell
@@ -128,6 +128,8 @@ Hình minh họa:
 Báo cáo đã cập nhật kết quả U-Net–UNet++ và phân tích paper.
 
 - [Báo cáo PDF A2](Bao_cao_Bui_Tien_Duc_2680018_cap_nhat.pdf)
+- [Tải checkpoint U-Net](https://github.com/Bui-Tien-Duc/CO5085-Image-Segmentation/releases/download/a2-camvid-checkpoints-v1/unet_camvid_best.pt)
+- [File SHA256 U-Net](https://github.com/Bui-Tien-Duc/CO5085-Image-Segmentation/releases/download/a2-camvid-checkpoints-v1/unet_camvid_best.sha256)
 - [Checkpoint UNet++](https://github.com/Bui-Tien-Duc/CO5085-Image-Segmentation/releases/tag/a2-camvid-checkpoints-v1)
 
 ## 7. Tài liệu tham khảo
@@ -216,7 +218,7 @@ sau epoch cuối đã lưu trong `last.pt`.
 .\A1\.venv\Scripts\python.exe -u .\A2\evaluate_unetpp.py --data .\A2\data\CamVid --checkpoint .\A2\results\unetpp_v1\best.pt --output .\A2\results\evaluation_unetpp_v1
 ```
 
-Đã công bố thực nghiệm U-Net và UNet++, báo cáo PDF, phân tích paper, video demo và checkpoint UNet++.
+Đã công bố thực nghiệm U-Net và UNet++, báo cáo PDF, phân tích paper, video demo và checkpoint của cả U-Net và UNet++.
 
 
 Áp dụng UNet++ trên CamVid chưa phải tái lập đầy đủ
@@ -241,3 +243,4 @@ CamVid do nhóm nghiên cứu Cambridge công bố: [trang dữ liệu gốc](ht
 Tham khảo: Brostow, Fauqueur và Cipolla, “Semantic Object Classes in Video: A High-Definition Ground Truth Database”, Pattern Recognition Letters, 2009. Khi sử dụng hoặc phân phối lại, cần đối chiếu điều kiện của nguồn dữ liệu gốc và bản phân phối; không tự gán MIT/CC BY cho ảnh chỉ dựa vào giấy phép của một repository code.
 
 - [Tải video demo MP4](https://github.com/Bui-Tien-Duc/CO5085-Image-Segmentation/releases/download/Video-a2-camvid-v1/A2_Demo_UNet_UNetPP_Bui_Tien_Duc_2680018.mp4)
+
