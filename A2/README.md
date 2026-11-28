@@ -232,3 +232,12 @@ Trong mục Assets, tải file
 Video minh họa nạp checkpoint, đánh giá trên 233 ảnh test,
 xem hình phân đoạn và thảo luận kết quả.
 
+
+
+## Nguồn dữ liệu gốc và phạm vi nhãn
+
+CamVid do nhóm nghiên cứu Cambridge công bố: [trang dữ liệu gốc](https://mi.eng.cam.ac.uk/research/projects/VideoRec/CamVid/). Trang gốc mô tả 32 lớp ngữ nghĩa; thí nghiệm này dùng bản chuẩn bị 11 lớp từ kho tải đã dẫn, split 367/101/233. Không coi 11 lớp là toàn bộ hệ nhãn gốc.
+
+Tham khảo: Brostow, Fauqueur và Cipolla, “Semantic Object Classes in Video: A High-Definition Ground Truth Database”, Pattern Recognition Letters, 2009. Khi sử dụng hoặc phân phối lại, cần đối chiếu điều kiện của nguồn dữ liệu gốc và bản phân phối; không tự gán MIT/CC BY cho ảnh chỉ dựa vào giấy phép của một repository code.
+
+- [Tải video demo MP4](https://github.com/Bui-Tien-Duc/CO5085-Image-Segmentation/releases/download/Video-a2-camvid-v1/A2_Demo_UNet_UNetPP_Bui_Tien_Duc_2680018.mp4)

@@ -170,8 +170,8 @@ Detection YOLO là phần thực hành riêng; xem [kết quả và hướng d�
 
 ## A1.2 kết quả và checkpoint đã công bố
 
-| Cấu hình | Best epoch | Test Accuracy | Test Macro-F1 |
-|---|---:|---:|---:|
+| Cấu hình | Best epoch | Test Accuracy | Test Macro-F1 | Tham số trainable |
+|---|---:|---:|---:|---:|
 | ResNet-18 head | 6 | 82,77% | 76,20% | 4.617 |
 | ResNet-18 partial | 7 | 86,00% | 80,04% | 8.398.345 |
 
@@ -210,8 +210,8 @@ Chọn thư mục output chưa tồn tại. Không cần chạy lại nếu ch�
 
 Đã hoàn thành ResNet-18 head, ResNet-18 partial và ViT head, 10 epochs mỗi cấu hình. So sánh chính: ResNet-18 head và ViT head; partial là bổ sung. Chưa thực hiện toàn bộ tám cấu hình hoặc tái lập đầy đủ paper.
 
-| Mô hình | Best epoch | Test Accuracy | Test Macro-F1 | Phút train + val |
-|---|---:|---:|---:|---:|
+| Mô hình | Best epoch | Test Accuracy | Test Macro-F1 | Phút train + val | Tham số trainable |
+|---|---:|---:|---:|---:|---:|
 | ResNet-18 head | 6 | 82,77% | 76,20% | 80,53 | 4.617 |
 | ResNet-18 partial | 7 | 86,00% | 80,04% | 167,26 | 8.398.345 |
 | ViT head | 2 | 90,24% | 85,92% | 228,51 | 6.921 |
@@ -236,3 +236,4 @@ Script chỉ evaluate ViT và đọc lại metrics CNN trong `evaluation_final`;
 - [PDF cập nhật](../reports/A1_2_Bui_Tien_Duc_2680018.pdf)
 
 `last.pt` phục vụ resume, không phải checkpoint để đánh giá cuối và không cần đưa lên Git.
+

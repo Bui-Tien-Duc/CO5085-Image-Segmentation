@@ -18,3 +18,10 @@ Bùi Tiến Đức · MSSV 2680018
 - [Thống kê dữ liệu](results/dataset_summary.json)
 
 Các kết quả thuộc cấu hình một seed và 10 epochs. Cần đọc bảng kết quả đầy đủ, phân tích từng lớp và hạn chế trong báo cáo chung. AI hỗ trợ chuẩn bị code và biên tập nội dung. Người thực hiện cần rà soát, hiểu và bảo vệ được code cùng số liệu theo quy định môn học.
+
+
+## Nguồn dữ liệu
+
+Fashion-MNIST: Han Xiao, Kashif Rasul và Roland Vollgraf, Zalando Research, 2017. [Repository chính thức](https://github.com/zalandoresearch/fashion-mnist) công bố giấy phép MIT; giữ thông báo bản quyền và giấy phép khi phân phối lại nội dung thuộc giấy phép này. Split train/validation nội bộ và chuẩn hóa được mô tả trong [PROTOCOL.md](PROTOCOL.md).
+
+Đề E1–E3 không bắt buộc video. Báo cáo chung và code từng bài là sản phẩm chính. External Attention và Recurrent Attention Unit là hướng đọc mở rộng, chưa có thực nghiệm tái hiện được xác nhận.

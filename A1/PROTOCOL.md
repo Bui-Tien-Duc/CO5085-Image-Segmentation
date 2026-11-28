@@ -1,6 +1,6 @@
 # Protocol A1.1
 
-Trạng thái: kế hoạch cho A1.2, không phải kết quả đã chạy.
+Tài liệu giữ kế hoạch A1.1 và cập nhật phạm vi A1.2 đã thực hiện ngày 28/11/2026. Ma trận tám cấu hình bên dưới là kế hoạch ban đầu; kết quả đã công bố gồm năm cấu hình.
 
 ## Dữ liệu
 PathMNIST 28×28 RGB, 9 lớp; train 89996, validation 10004, test 7180. License CC BY 4.0. Nguồn https://medmnist.com/ ; file chính thức https://zenodo.org/records/10519652/files/pathmnist.npz?download=1 . MD5 dự kiến a8b06965200029087d5bd730944a56c1. Giữ nguyên split. Chín lớp thấp hơn mức ưu tiên ≥10 của đề; giải thích trong báo cáo. Không đổi dataset sau A1.1 nếu chưa được phép theo đề.
@@ -29,18 +29,24 @@ Với head-only và partial CNN, các module backbone bị freeze giữ ở eval
 ## Đánh giá
 Chọn validation Macro-F1 cao nhất; tie-break validation loss thấp hơn. F1 trên đủ 9 lớp với zero_division=0. Sau chốt cấu hình đánh giá toàn bộ test: Accuracy, Macro-F1, confusion matrix, lỗi điển hình. Ghi thời gian train tách tải model và VRAM cấp phát bằng cùng phương pháp; số tham số tổng/trainable. Không lấy test để chọn LR, epochs hoặc checkpoint.
 
-## Đã làm và chưa làm
+## Phạm vi A1.2 đã thực hiện
 
-Đã kiểm tra dữ liệu, EDA và DataLoader.
-Đã kiểm tra pipeline ViT và ResNet-18; mỗi mô hình chạy thử
-20 batch train và 10 batch validation.
+Đã huấn luyện và đánh giá năm cấu hình trên split PathMNIST nêu trên:
 
-Minh chứng:
-- results/vit_pipeline_check.json
-- results/resnet18_pipeline_check.json
+| Cấu hình | Test Accuracy | Test Macro-F1 | Tham số trainable |
+|---|---:|---:|---:|
+| ResNet-18 scratch | 86,04% | 78,89% | 11.181.129 |
+| ResNet-18 head | 82,77% | 76,20% | 4.617 |
+| ResNet-18 partial | 86,00% | 80,04% | 8.398.345 |
+| ResNet-18 full | 86,60% | 78,32% | 11.181.129 |
+| ViT head | 90,24% | 85,92% | 6.921 |
 
-Đây là kiểm tra kỹ thuật trên tập nhỏ, chưa phải kết quả
-huấn luyện đầy đủ hoặc so sánh A1.2.
+Mỗi cấu hình 10 epochs, một seed. Chọn checkpoint bằng validation Macro-F1, hòa thì dùng validation loss thấp hơn. Thời gian công bố là tổng train và validation; không đồng nhất với thời gian chỉ vòng lặp train của E2/E3. Không có số liệu VRAM đo thống nhất cho cả năm cấu hình để kết luận về bộ nhớ.
 
-Chưa hoàn thành ma trận thí nghiệm, đánh giá toàn bộ test
-và tái lập đầy đủ paper. YOLO Detection chưa hoàn thành.
+ResNet-18 đã có scratch và ba chế độ pretrained: head, partial, full. ViT scratch/partial/full là phạm vi mở rộng chưa thực hiện. Learning rate và nguồn pretrained khác nhau; không quy toàn bộ chênh lệch cho kiến trúc hoặc pretraining. Không tái lập đầy đủ paper gốc.
+
+- [Kết quả, môi trường và lệnh tái lập](README.md)
+- [Báo cáo A1.2](../reports/A1_2_Bui_Tien_Duc_2680018.pdf)
+- [Nguồn dữ liệu MedMNIST và điều kiện CC BY 4.0](https://medmnist.com/)
+
+Các file kiểm tra pipeline chỉ là minh chứng kỹ thuật ban đầu, không thay thế kết quả đánh giá đầy đủ. Detection là bài thực hành riêng, không thuộc so sánh A1.
