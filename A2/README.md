@@ -125,7 +125,10 @@ Hình minh họa:
 
 ## 6. Báo cáo
 
-Báo cáo được lưu trong dự án. Bản PDF cần cập nhật kết quả A2.2 và phân tích paper trước khi chốt hồ sơ.
+Báo cáo đã cập nhật kết quả U-Net–UNet++ và phân tích paper.
+
+- [Báo cáo PDF A2](Bao_cao_Bui_Tien_Duc_2680018_cap_nhat.pdf)
+- [Checkpoint UNet++](https://github.com/Bui-Tien-Duc/CO5085-Image-Segmentation/releases/tag/a2-camvid-checkpoints-v1)
 
 ## 7. Tài liệu tham khảo
 
@@ -213,8 +216,7 @@ sau epoch cuối đã lưu trong `last.pt`.
 .\A1\.venv\Scripts\python.exe -u .\A2\evaluate_unetpp.py --data .\A2\data\CamVid --checkpoint .\A2\results\unetpp_v1\best.pt --output .\A2\results\evaluation_unetpp_v1
 ```
 
-Trạng thái hồ sơ: thực nghiệm hai mô hình và video demo đã có;
-phân tích paper đầy đủ, PDF và website cần được cập nhật đồng bộ.
+Đã công bố thực nghiệm U-Net và UNet++, báo cáo PDF, phân tích paper, video demo và checkpoint UNet++.
 
 
 Áp dụng UNet++ trên CamVid chưa phải tái lập đầy đủ
@@ -229,3 +231,4 @@ Trong mục Assets, tải file
 
 Video minh họa nạp checkpoint, đánh giá trên 233 ảnh test,
 xem hình phân đoạn và thảo luận kết quả.
+

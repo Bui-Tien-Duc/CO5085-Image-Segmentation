@@ -142,7 +142,7 @@
 <h2 id="a1-2-title">A1.2 — Năm cấu hình CNN và Vision Transformer trên PathMNIST</h2>
 <p>Cập nhật 17/11/2026. Đã hoàn thành ResNet-18 scratch, pretrained head, partial, full và ViT-Base/16 head. Mỗi cấu hình 10 epochs, batch 2, seed 42; chọn checkpoint bằng validation Macro-F1 rồi đánh giá trên toàn bộ 7.180 ảnh test.</p>
 <p>ViT chỉ thực hiện head; chưa chạy ViT scratch, partial hoặc full. Đây là thực nghiệm trên PathMNIST và mở rộng chế độ huấn luyện, chưa tái lập đầy đủ paper.</p>
-<div class="table-wrap"><table><caption>Kết quả năm cấu hình trên cùng split PathMNIST</caption><thead><tr><th scope="col">Cấu hình</th><th scope="col">Best epoch</th><th scope="col">Val Macro-F1 %</th><th scope="col">Test Accuracy %</th><th scope="col">Test Macro-F1 %</th><th scope="col">Phút train và val</th></tr></thead><tbody><tr><td>ResNet-18 scratch</td><td>8</td><td>88,28</td><td>86,04</td><td>78,89</td><td>214,85</td></tr><tr><td>ResNet-18 head</td><td>6</td><td>87,22</td><td>82,77</td><td>76,20</td><td>80,53</td></tr><tr><td>ResNet-18 partial</td><td>7</td><td>94,06</td><td>86,00</td><td>80,04</td><td>167,26</td></tr><tr><td>ResNet-18 full</td><td>7</td><td>92,63</td><td>86,60</td><td>78,32</td><td>205,98</td></tr><tr><td>ViT head</td><td>2</td><td>94,09</td><td>90,24</td><td>85,92</td><td>228,51</td></tr></tbody></table></div>
+<div class="table-wrap"><table><caption>Kết quả năm cấu hình trên cùng split PathMNIST</caption><thead><tr><th scope="col">Cấu hình</th><th scope="col">Best epoch</th><th scope="col">Val Macro-F1 %</th><th scope="col">Test Accuracy %</th><th scope="col">Test Macro-F1 %</th><th scope="col">Phút train và val</th><th>Tham số trainable</th></tr></thead><tbody><tr><td>ResNet-18 scratch</td><td>8</td><td>88,28</td><td>86,04</td><td>78,89</td><td>214,85</td><td>11.181.129</td></tr><tr><td>ResNet-18 head</td><td>6</td><td>87,22</td><td>82,77</td><td>76,20</td><td>80,53</td><td>4.617</td></tr><tr><td>ResNet-18 partial</td><td>7</td><td>94,06</td><td>86,00</td><td>80,04</td><td>167,26</td><td>8.398.345</td></tr><tr><td>ResNet-18 full</td><td>7</td><td>92,63</td><td>86,60</td><td>78,32</td><td>205,98</td><td>11.181.129</td></tr><tr><td>ViT head</td><td>2</td><td>94,09</td><td>90,24</td><td>85,92</td><td>228,51</td><td>6.921</td></tr></tbody></table></div>
 <p>Trong các cấu hình đã thử, ViT head đạt Accuracy và Macro-F1 cao nhất; ResNet-18 partial có Macro-F1 cao nhất trong họ CNN. Full đúng nhiều hơn scratch 40 ảnh nhưng Macro-F1 thấp hơn 0,57 điểm phần trăm. Không kết luận full tốt hơn ở mọi lớp.</p>
 <p>Resize bilinear 224 × 224; train lật ngang p=0,5, validation/test không augmentation ngẫu nhiên. CNN chuẩn hóa ImageNet; ViT dùng mean/std 0,5. AdamW, weight decay 0,01, CrossEntropyLoss, AMP. Learning rate scratch 1e-4, head 1e-3, partial/full 1e-5. Scratch/full cập nhật 11.181.129 tham số; partial cập nhật layer4 và fc. Một seed, LR và nguồn pretrained khác nhau nên không tách riêng tác động của khởi tạo, freeze hoặc kiến trúc.</p>
 <p>Test loss scratch 4,8429; full 0,8574. F1 lớp stroma lần lượt 42,55% và 34,51%; stroma bị nhầm thành smooth muscle 76 và 190 ảnh. Cần xem chỉ số từng lớp; chưa xác định nguyên nhân riêng lẻ của chênh lệch validation–test hoặc loss.</p>
@@ -182,6 +182,7 @@
 <footer>CO5085 · Image Segmentation · GitHub Pages</footer>
 </body>
 </html>
+
 
 
 

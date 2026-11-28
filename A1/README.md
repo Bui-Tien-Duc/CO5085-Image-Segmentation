@@ -9,13 +9,13 @@ Môn học: CO5085
 Đã huấn luyện và đánh giá năm cấu hình trên cùng split PathMNIST.
 Checkpoint được chọn bằng validation Macro-F1 cao nhất; hòa thì chọn validation loss thấp hơn.
 
-| Cấu hình | Best epoch | Val Macro-F1 | Test Accuracy | Test Macro-F1 |
-|---|---:|---:|---:|---:|
-| ResNet-18 scratch | 8 | 88,28% | 86,04% | 78,89% |
-| ResNet-18 head | 6 | 87,22% | 82,77% | 76,20% |
-| ResNet-18 partial | 7 | 94,06% | 86,00% | 80,04% |
-| ResNet-18 full | 7 | 92,63% | 86,60% | 78,32% |
-| ViT head | 2 | 94,09% | 90,24% | 85,92% |
+| Cấu hình | Best epoch | Val Macro-F1 | Test Accuracy | Test Macro-F1 | Tham số trainable |
+|---|---:|---:|---:|---:|---:|
+| ResNet-18 scratch | 8 | 88,28% | 86,04% | 78,89% | 11.181.129 |
+| ResNet-18 head | 6 | 87,22% | 82,77% | 76,20% | 4.617 |
+| ResNet-18 partial | 7 | 94,06% | 86,00% | 80,04% | 8.398.345 |
+| ResNet-18 full | 7 | 92,63% | 86,60% | 78,32% | 11.181.129 |
+| ViT head | 2 | 94,09% | 90,24% | 85,92% | 6.921 |
 
 Full đúng nhiều hơn scratch 40 ảnh, nhưng Macro-F1 thấp hơn 0,57 điểm phần trăm.
 Partial có Macro-F1 cao nhất trong nhóm ResNet-18; ViT head cao nhất trong năm cấu hình.
@@ -172,8 +172,8 @@ Detection YOLO là phần thực hành riêng; xem [kết quả và hướng d�
 
 | Cấu hình | Best epoch | Test Accuracy | Test Macro-F1 |
 |---|---:|---:|---:|
-| ResNet-18 head | 6 | 82,77% | 76,20% |
-| ResNet-18 partial | 7 | 86,00% | 80,04% |
+| ResNet-18 head | 6 | 82,77% | 76,20% | 4.617 |
+| ResNet-18 partial | 7 | 86,00% | 80,04% | 8.398.345 |
 
 Checkpoint được chọn bằng validation Macro-F1, không dùng test để chọn checkpoint.
 Mỗi cấu hình chỉ có một seed. Learning rate head 1e-3 và partial 1e-5; chưa tách riêng tác động của freeze.
@@ -212,9 +212,9 @@ Chọn thư mục output chưa tồn tại. Không cần chạy lại nếu ch�
 
 | Mô hình | Best epoch | Test Accuracy | Test Macro-F1 | Phút train + val |
 |---|---:|---:|---:|---:|
-| ResNet-18 head | 6 | 82,77% | 76,20% | 80,53 |
-| ResNet-18 partial | 7 | 86,00% | 80,04% | 167,26 |
-| ViT head | 2 | 90,24% | 85,92% | 228,51 |
+| ResNet-18 head | 6 | 82,77% | 76,20% | 80,53 | 4.617 |
+| ResNet-18 partial | 7 | 86,00% | 80,04% | 167,26 | 8.398.345 |
+| ViT head | 2 | 90,24% | 85,92% | 228,51 | 6.921 |
 
 Một seed mỗi cấu hình; nguồn pretrained và normalization khác nhau. Kết quả không chứng minh ưu thế chung của Transformer. Kết quả test CNN đã được xem trước khi triển khai ViT; không điều chỉnh thêm theo test.
 
@@ -236,4 +236,3 @@ Script chỉ evaluate ViT và đọc lại metrics CNN trong `evaluation_final`;
 - [PDF cập nhật](../reports/A1_2_Bui_Tien_Duc_2680018.pdf)
 
 `last.pt` phục vụ resume, không phải checkpoint để đánh giá cuối và không cần đưa lên Git.
-
