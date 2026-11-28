@@ -1,12 +1,20 @@
-# Bài tập E1–E3
+# Bài tập E1–E3 môn CO5085
 
-- [E1](../E1/README.md): Softmax, MLP và CNN — hạn 02/11/2026.
-- [E2](../E2/README.md): MSA và tokenization — hạn 02/11/2026.
-- [E3](../E3/README.md): LSTM/GRU — hạn 09/11/2026.
+Bùi Tiến Đức · MSSV 2680018
 
-Hạn lúc 23:59 GMT+7. Dùng cùng tập ảnh nhỏ và một báo cáo PDF chung.
+Đã hoàn thành huấn luyện và đánh giá test E1–E3 trên Fashion-MNIST. Dùng chung split 54.000 ảnh train, 6.000 validation và 10.000 test, seed 42. Checkpoint được chọn theo validation Accuracy cao nhất, hòa thì giữ epoch sớm nhất.
 
-- [Protocol dự kiến](PROTOCOL.md)
-- [Khung báo cáo](REPORT_OUTLINE.md)
+| Bài | Nội dung | Kết quả test |
+|---|---|---|
+| E1 | Softmax, MLP, CNN, MLP Dropout | CNN Accuracy 91,28%, Macro-F1 91,26% |
+| E2 | Custom/PyTorch MSA, patch và rows | Custom rows Accuracy 88,15%, Macro-F1 87,93% |
+| E3 | LSTM và GRU trên chuỗi hàng | GRU Accuracy 89,75%, Macro-F1 89,69% |
 
-Trạng thái: chỉ tạo khung, chưa hiện thực hay huấn luyện. E1–E3 không dùng kết quả A1 PathMNIST để thay thế.
+- [Code và kết quả E1](../E1/README.md)
+- [Code và kết quả E2](../E2/README.md)
+- [Code và kết quả E3](../E3/README.md)
+- [Báo cáo PDF chung](../reports/exercises.pdf)
+- [Protocol thực nghiệm](PROTOCOL.md)
+- [Thống kê dữ liệu](results/dataset_summary.json)
+
+Các kết quả thuộc cấu hình một seed và 10 epochs. Cần đọc bảng kết quả đầy đủ, phân tích từng lớp và hạn chế trong báo cáo chung. AI hỗ trợ chuẩn bị code và biên tập nội dung. Người thực hiện cần rà soát, hiểu và bảo vệ được code cùng số liệu theo quy định môn học.
