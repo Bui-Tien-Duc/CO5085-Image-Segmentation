@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "purpose": "synthetic_implementation_check_only",
+  "test_evaluated": false,
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "results": [
+    {
+      "variant": "lstm",
+      "parameters": 82186,
+      "reload_max_abs_error": 0.0
+    },
+    {
+      "variant": "gru",
+      "parameters": 61962,
+      "reload_max_abs_error": 0.0
+    }
+  ],
+  "source_sha256": {
+    "models.py": "0f4955b242ad59a775a2d732edf283ec6cd90abb8280f0bc0b4a0f1279c17e8b",
+    "check_e3.py": "1da0a2480592e8da965b24bc1cae603b62b5c0d0e2c37de93d928e60f5ae0dcb"
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "lstm",
+    "best_epoch": 9,
+    "val_accuracy": 0.8946666666666667,
+    "test_accuracy": 0.8905,
+    "test_macro_f1": 0.8891625311733167,
+    "test_loss": 0.3131575828790665,
+    "parameters": 82186,
+    "train_seconds": 60.875119500095025
+  },
+  {
+    "variant": "gru",
+    "best_epoch": 9,
+    "val_accuracy": 0.9006666666666666,
+    "test_accuracy": 0.8975,
+    "test_macro_f1": 0.8968762630611377,
+    "test_loss": 0.290850493144989,
+    "parameters": 61962,
+    "train_seconds": 55.4152879001922
+  }
+]

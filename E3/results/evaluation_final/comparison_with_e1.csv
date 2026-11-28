@@ -1,0 +1,5 @@
+﻿model,test_accuracy,test_macro_f1,parameters,source
+MLP E1,0.884,0.8831160545061246,235146,Previously verified E1 evaluation
+CNN E1,0.9128,0.9126217596821125,206922,Previously verified E1 evaluation
+lstm E3,0.8905,0.8891625311733167,82186,Current E3 evaluation
+gru E3,0.8975,0.8968762630611377,61962,Current E3 evaluation

@@ -1,0 +1,21 @@
+{
+  "variant": "lstm",
+  "best_epoch": 9,
+  "val_accuracy": 0.8946666666666667,
+  "test_accuracy": 0.8905,
+  "test_macro_f1": 0.8891625311733167,
+  "test_loss": 0.3131575828790665,
+  "test_samples": 10000,
+  "parameters": 82186,
+  "train_seconds": 60.875119500095025,
+  "checkpoint_sha256": "76162f28e8118905cf1547e956a0bce05c038b581483b7472067cbb32af1ba3a",
+  "split_sha256": "fb9fbd556d6e05d04035db8851b5ebf1c0441424cf953e624dac0a13a706514a",
+  "normalization": {
+    "mean": 0.2858857184540482,
+    "std": 0.3529602921170978,
+    "computed_from": "54000 training images only; pixel / 255"
+  },
+  "training_performed": false,
+  "device": "cuda",
+  "torch": "2.11.0+cu128"
+}

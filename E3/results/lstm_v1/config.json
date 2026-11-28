@@ -1,0 +1,38 @@
+{
+  "variant": "lstm",
+  "architecture": {
+    "hidden_size": 128,
+    "layers": 1
+  },
+  "epochs": 10,
+  "requested_epochs": 10,
+  "batch_size": 64,
+  "lr": 0.001,
+  "seed": 42,
+  "purpose": "full_train_validation",
+  "split_sha256": "fb9fbd556d6e05d04035db8851b5ebf1c0441424cf953e624dac0a13a706514a",
+  "normalization": {
+    "mean": 0.2858857184540482,
+    "std": 0.3529602921170978,
+    "computed_from": "54000 training images only; pixel / 255"
+  },
+  "optimizer": "Adam",
+  "weight_decay": 0,
+  "scheduler": "constant",
+  "loss": "CrossEntropyLoss",
+  "precision": "float32; AMP disabled",
+  "augmentation": "none",
+  "sequence": "28 rows in top-to-bottom order; 28 features per step",
+  "pooling": "last recurrent hidden state",
+  "selection": "highest validation accuracy; earliest tie",
+  "parameters": 82186,
+  "train_samples": 54000,
+  "val_samples": 6000,
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "models_sha256": "0f4955b242ad59a775a2d732edf283ec6cd90abb8280f0bc0b4a0f1279c17e8b",
+  "train_script_sha256": "4d94a9d573c450d824cb865f08112e5ba0ba50577ac4ed8a88243ccf7c33318f",
+  "model_check_sha256": "e226fb605ab42a951484b6f4e9a915bcc843690b715b13ad56ba0be408044c22",
+  "determinism": "requested; unsupported ops warn; not bitwise guaranteed"
+}

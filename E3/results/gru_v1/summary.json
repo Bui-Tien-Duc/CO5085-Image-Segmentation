@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "purpose": "full_train_validation",
+  "epochs_completed": 10,
+  "best_epoch": 9,
+  "best_val_accuracy": 0.9006666666666666,
+  "train_seconds": 55.4152879001922,
+  "validation_seconds": 4.0863431000034325,
+  "peak_allocated_gib": 0.04986715316772461,
+  "test_evaluated": false,
+  "checkpoint_reload": "ok"
+}

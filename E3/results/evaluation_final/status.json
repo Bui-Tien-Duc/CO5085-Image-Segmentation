@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "training_performed": false,
+  "test_samples_per_variant": 10000,
+  "variants": [
+    "lstm",
+    "gru"
+  ],
+  "evaluation_script_sha256": "83ad4e3445cd5370b80ff7898e80e1cc95b21066ee3227f41a23325031d926a3"
+}
