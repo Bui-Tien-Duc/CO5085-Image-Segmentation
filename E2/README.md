@@ -59,12 +59,13 @@ Script train yêu cầu JSON kiểm tra MSA đạt và khớp source hash. Khi k
 
 ## Checkpoint và báo cáo
 
-Ba checkpoint đã được đánh giá nằm tại `results/custom_patch7_v1/best.pt`, `results/pytorch_patch7_v1/best.pt`, `results/custom_rows_v1/best.pt` trên máy thực nghiệm. URL Release sẽ được bổ sung sau khi phát hành. SHA256 checkpoint được ghi trong từng `results/evaluation_final/<variant>/test_metrics.json`.
+Ba checkpoint đã được đánh giá nằm tại `results/custom_patch7_v1/best.pt`, `results/pytorch_patch7_v1/best.pt`, `results/custom_rows_v1/best.pt` trên máy thực nghiệm. Ba checkpoint đã phát hành tại [Release E2](https://github.com/Bui-Tien-Duc/CO5085-Image-Segmentation/releases/tag/e2-fashionmnist-v1). SHA256 của cả ba asset đã đối chiếu khớp với kết quả đánh giá test. SHA256 checkpoint được ghi trong từng `results/evaluation_final/<variant>/test_metrics.json`.
 
-Chương E2 sẽ được đưa vào PDF chung E1–E3 tại `reports/exercises.pdf`. Báo cáo HTML thực nghiệm đang có trong `results/evaluation_final/E2_report.html`.
+[PDF chung E1–E3](../reports/exercises.pdf) hiện có kết quả E1 và E2, cùng trạng thái chuẩn bị E3. Báo cáo HTML thực nghiệm đang có trong `results/evaluation_final/E2_report.html`.
 
 ## Tài liệu
 
 - PyTorch MultiheadAttention https://docs.pytorch.org/docs/2.11/generated/torch.nn.MultiheadAttention.html
 
 Việc sử dụng AI hỗ trợ chuẩn bị code và biên tập nội dung cần được khai báo trong báo cáo theo quy định môn học. Người thực hiện cần rà soát, giải thích và bảo vệ được code cùng số liệu thực nghiệm.
+
