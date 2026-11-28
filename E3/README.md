@@ -1,40 +1,58 @@
-# E3 — LSTM và GRU trên ảnh biểu diễn thành chuỗi
+# E3 LSTM và GRU trên Fashion MNIST
 
 Bùi Tiến Đức · MSSV 2680018 · CO5085
 
-## Trạng thái
+## Phương pháp và cấu hình
 
-Đã tạo khung thư mục và kế hoạch. Chưa có code thực nghiệm, training, checkpoint hoặc kết quả.
-Hạn nộp: **23:59 ngày 09/11/2026, GMT+7**.
+Đã hoàn thành kiểm tra mô hình, huấn luyện và đánh giá test LSTM và GRU. Mỗi ảnh xám 28×28 thành chuỗi 28 bước theo hàng từ trên xuống, mỗi bước có 28 đặc trưng. Cả hai mô hình một chiều, hidden size 128, một tầng. Hidden state cuối qua Linear 10 lớp.
 
-## Dataset
+Dùng chung Fashion-MNIST và split E1–E2 gồm 54.000 train, 6.000 validation và 10.000 test. Chuẩn hóa pixel/255 với mean 0.2858857184540482 và std 0.3529602921170978 tính từ train. Adam learning rate 0.001, weight decay 0, batch 64, 10 epochs, seed 42, float32, không augmentation. Chọn checkpoint bằng validation Accuracy cao nhất, hòa giữ epoch sớm nhất. Cả hai best checkpoint ở epoch 9.
 
-Dự kiến Fashion-MNIST, dùng chung cho E1–E3. Chưa tải hoặc xác nhận dữ liệu trong mục này.
-Giữ split chung, seed và tiền xử lý được công bố ở [protocol](../Exercises/PROTOCOL.md).
+## Kết quả
 
-## Công việc
+| Mô hình | Test Accuracy | Test Macro-F1 | Tham số |
+|---|---:|---:|---:|
+| MLP E1 | 88,40% | 88,31% | 235.146 |
+| CNN E1 | 91,28% | 91,26% | 206.922 |
+| LSTM E3 | 89,05% | 88,92% | 82.186 |
+| GRU E3 | 89,75% | 89,69% | 61.962 |
 
-- [ ] LSTM và GRU trên cùng tập ảnh với E1–E2.
-- [ ] Mô tả ảnh thành chuỗi: dự kiến mỗi hàng là một bước.
-- [ ] So sánh LSTM/GRU trên cùng biểu diễn, hoặc thêm biểu diễn thứ hai.
-- [ ] So với baseline MLP/CNN từ E1.
-- [ ] Mở rộng dự kiến: RAU theo phương trình paper; chưa xác minh code chính thức.
+Validation Accuracy LSTM 89,47%, GRU 90,07%. Tổng thời gian vòng lặp train LSTM 60,88 giây, GRU 55,42 giây trên RTX 3050 Ti Laptop GPU, chưa gồm validation và lưu checkpoint.
 
-## Paper dự kiến
+GRU cao hơn LSTM 0,70 điểm phần trăm test Accuracy, dùng ít hơn 24,6% tham số và train nhanh hơn khoảng 9% trong lượt đo. GRU cao hơn MLP 1,35 điểm phần trăm và thấp hơn CNN 1,53 điểm phần trăm Accuracy, đồng thời dùng ít hơn khoảng 70% tham số so với CNN.
 
-*Recurrent attention unit: A new gated recurrent unit for long-term memory of important parts in sequential data*. Neurocomputing 517, 1–9, 2023.
+Recall lớp Shirt của LSTM là 63,5%, GRU 69,9%. GRU nhầm 139 ảnh Shirt thành T-shirt/top và 127 ảnh Coat thành Pullover. Cấu trúc chuỗi giúp mô hình tổng hợp thông tin giữa các hàng, nhưng số liệu hiện tại chưa trực tiếp đo khả năng học phụ thuộc dài hạn. Kết quả giới hạn ở một seed và 10 epochs.
 
-[Bản xuất bản](https://doi.org/10.1016/j.neucom.2022.10.050). Chưa ghi đã tái lập hoặc tối ưu thành công.
-Đây là phần mở rộng bên cạnh các yêu cầu bắt buộc của bài E. Phạm vi, phương trình, code tham khảo và điều kiện sử dụng phải được xác nhận trước khi hiện thực.
+- [Bảng so sánh](results/evaluation_final/comparison_with_e1.csv)
+- [Báo cáo có hình](results/evaluation_final/E3_report.html)
+- [Đường cong học](results/evaluation_final/training_curves.png)
+- [Confusion matrix GRU](results/evaluation_final/gru/confusion_matrix.png)
+- [Ảnh lỗi GRU](results/evaluation_final/gru/error_examples.png)
+- [PDF chung E1–E3](../reports/exercises.pdf)
+- [Hai checkpoint đã phát hành](https://github.com/Bui-Tien-Duc/CO5085-Image-Segmentation/releases/tag/e3-fashionmnist-v1)
 
-## Cách chạy
+SHA256 LSTM `76162f28e8118905cf1547e956a0bce05c038b581483b7472067cbb32af1ba3a`.
 
-Chưa có lệnh train/evaluate. Sẽ cập nhật khi code được kiểm tra. Có thể dùng môi trường A1/.venv đang hoạt động; chưa yêu cầu cài thêm thư viện.
+SHA256 GRU `608d09ad9499ed7e20defb85ede346524c29ce3fc97cc0f0aca0b0754f24d66c`.
 
-## Báo cáo
+## Lệnh chạy
 
-Dùng **một báo cáo PDF chung** cho E1–E3, dự kiến `reports/exercises.pdf`. Hiện file chưa được tạo. Xem [khung báo cáo](../Exercises/REPORT_OUTLINE.md).
+Chạy tại gốc repository với môi trường A1/.venv. Dùng thư mục kết quả mới khi tái lập.
 
-## Tái lập và công bố
+```powershell
+.\A1\.venv\Scripts\python.exe -u .\E3\check_e3.py --output .\E3esults\model_check_v2.json
+.\A1\.venv\Scripts\python.exe -u .\E3	rain_e3.py --variant lstm --epochs 10 --batch-size 64 --model-check .\E3esults\model_check_v2.json --output .\E3esults\lstm_v2
+.\A1\.venv\Scripts\python.exe -u .\E3	rain_e3.py --variant gru --epochs 10 --batch-size 64 --model-check .\E3esults\model_check_v2.json --output .\E3esults\gru_v2
+```
 
-Lưu config, seed, split, log, checkpoint chọn bằng validation và kết quả test thật. Không dùng test để chọn cấu hình. Ghi nguồn code và việc sử dụng AI theo quy định đề bài; cần hiểu và bảo vệ được phần hiện thực.
+Resume dùng đúng lệnh train và thêm `--resume`. JSON kiểm tra và source hash phải khớp. Script đánh giá hiện đọc cố định hai lượt `lstm_v1` và `gru_v1`; cần đặt các checkpoint công bố cùng config/history/summary vào đúng thư mục đó khi đánh giá lại.
+
+```powershell
+.\A1\.venv\Scripts\python.exe -u .\E3\evaluate_e3.py --output .\E3esults\evaluation_review_v2
+```
+
+Baseline MLP/CNN trong script đánh giá lấy từ kết quả E1 đã xác minh, cùng split. Script lưu trạng thái đánh giá và SHA256 checkpoint để đối chiếu.
+
+## Phạm vi học thuật
+
+AI hỗ trợ chuẩn bị code và biên tập nội dung. Người thực hiện cần rà soát, hiểu và bảo vệ được code cùng số liệu theo quy định môn học. Phạm vi thực nghiệm E3 là LSTM và GRU trên chuỗi hàng.
